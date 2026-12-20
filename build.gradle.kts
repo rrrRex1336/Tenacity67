@@ -15,6 +15,7 @@ import java.util.zip.ZipFile
 plugins {
     java
     application
+    `maven-publish`
 }
 
 val buildDate = LocalDate.now().format(DateTimeFormatter.ofPattern("yyMMdd"))
@@ -479,3 +480,24 @@ tasks.register("releaseAll") {
     description = "生成全部发布压缩包"
     dependsOn(releaseFull, releaseLauncher)
 }
+
+
+publishing {
+    repositories {
+        maven {
+            name = "GitHubPackages"
+            url = uri("https://github.com")
+            credentials {
+                username = System.getenv("USERNAME")
+                password = System.getenv("TOKEN")
+            }
+        }
+    }
+    publications {
+        register<MavenPublication>("gpr") {
+            artifactId = "tenacity"
+            from(components["java"])
+        }
+    }
+}
+
