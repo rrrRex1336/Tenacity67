@@ -481,7 +481,6 @@ tasks.register("releaseAll") {
     dependsOn(releaseFull, releaseLauncher)
 }
 
-
 publishing {
     repositories {
         maven {
